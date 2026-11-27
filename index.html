@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>Orbital Guardian — Defend Earth from the Meteor Apocalypse | pipygames</title>
+
+<!-- ===== Open Graph / Twitter Card 富媒体预览 ===== -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Orbital Guardian — Defend Earth from the Meteor Apocalypse">
+<meta property="og:description" content="A meteor storm is falling. Take command of the orbital defense turret, blast the doomsday comets and save Earth. Free to play on pipygames.com!">
+<meta property="og:image" content="assets/images/share-card.jpg">
+<meta property="og:url" content="https://pipygames.com">
+<meta property="og:site_name" content="pipygames">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Orbital Guardian — Defend Earth from the Meteor Apocalypse">
+<meta name="twitter:description" content="Blast falling meteors, grab power-ups and survive the Doomsday Comet. Can you save Earth?">
+<meta name="twitter:image" content="assets/images/share-card.jpg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#050a18">
+
+<link rel="icon" href="assets/images/emblem.png">
+<link rel="stylesheet" href="styles.css">
+
+<!-- ===== 域名 / 广告配置 → SDK 装配 → 公共 SDK（顺序不可变） ===== -->
+<script src="config/domains.config.js"></script>
+<script src="config/ads.config.js"></script>
+<script src="src/sdk/sdk.config.js"></script>
+<script src="src/sdk/gamesdk.js"></script>
+
+<!-- ===== importmap（2D Canvas 引擎，three.js 按需保留映射） ===== -->
+<script type="importmap">
+{ "imports": { "three": "./lib/three.module.js" } }
+</script>
+</head>
+<body>
+<div id="stage">
+  <canvas id="gameCanvas" width="720" height="1280"></canvas>
+
+  <!-- ===== 加载界面（带主题设计，非进度条占位） ===== -->
+  <div id="loading" class="overlay show">
+    <div class="loading-core">
+      <img class="load-emblem" src="assets/images/emblem.png" alt="">
+      <h1 class="load-title" data-i18n="game.title">ORBITAL GUARDIAN</h1>
+      <p class="load-sub" data-i18n="game.subtitle">Defend Earth from the meteor apocalypse</p>
+      <div class="load-track"><div id="loadBar" class="load-fill"></div></div>
+      <div id="loadPct" class="load-pct">0%</div>
+    </div>
+    <div class="brand" data-i18n="brand">Powered by pipygames.com</div>
+  </div>
+
+  <!-- ===== 主菜单 ===== -->
+  <div id="menu" class="overlay">
+    <div class="menu-core">
+      <img class="menu-emblem" src="assets/images/emblem.png" alt="">
+      <h1 class="menu-title" data-i18n="game.title">ORBITAL GUARDIAN</h1>
+      <p class="menu-sub" data-i18n="game.subtitle">Defend Earth from the meteor apocalypse</p>
+      <div class="menu-btns">
+        <button id="btnPlay" class="btn btn-primary" data-i18n="menu.play">PLAY</button>
+        <button id="btnHowto" class="btn" data-i18n="menu.howto">HOW TO PLAY</button>
+        <button id="btnSound" class="btn btn-small" data-i18n="menu.mute">SOUND: ON</button>
+      </div>
+      <div id="menuBest" class="menu-best"></div>
+    </div>
+    <div class="brand" data-i18n="brand">Powered by pipygames.com</div>
+  </div>
+
+  <!-- ===== 玩法说明 ===== -->
+  <div id="howto" class="overlay">
+    <div class="panel">
+      <h2 class="panel-title" data-i18n="howto.title">HOW TO PLAY</h2>
+      <div class="howto-rows">
+        <div class="howto-row"><span class="howto-ico">🎯</span><p data-i18n="howto.aim"></p></div>
+        <div class="howto-row"><span class="howto-ico">☄️</span><p data-i18n="howto.objective"></p></div>
+        <div class="howto-row"><span class="howto-ico">⚡</span><p data-i18n="howto.power"></p></div>
+        <div class="howto-row"><span class="howto-ico">🌍</span><p data-i18n="howto.earth"></p></div>
+      </div>
+      <button id="btnHowtoClose" class="btn btn-primary btn-wide" data-i18n="howto.close">GOT IT</button>
+    </div>
+  </div>
+
+  <!-- ===== HUD ===== -->
+  <div id="hud">
+    <div class="hud-top">
+      <div class="hud-box"><span class="hud-label" data-i18n="hud.score">SCORE</span><span id="hudScore" class="hud-value">0</span></div>
+      <div class="hud-box"><span class="hud-label" data-i18n="hud.wave">WAVE</span><span id="hudLevel" class="hud-value">1</span></div>
+      <div class="hud-box"><span class="hud-label" data-i18n="hud.best">BEST</span><span id="hudBest" class="hud-value">0</span></div>
+    </div>
+    <div id="hudComboWrap" class="hud-combo"><span data-i18n="hud.combo">COMBO</span> <b id="hudCombo">x1</b></div>
+    <div id="hudShield" class="hud-shield"></div>
+    <div class="hud-earth">
+      <span class="hud-label" data-i18n="hud.earth">EARTH</span>
+      <div class="earth-track"><div id="earthBar" class="earth-fill"></div></div>
+    </div>
+    <div id="bossBar" class="boss-bar">
+      <span class="boss-name" data-i18n="hud.boss">DOOMSDAY COMET</span>
+      <div class="boss-track"><div id="bossBarFill" class="boss-fill"></div></div>
+    </div>
+  </div>
+
+  <!-- ===== 引导提示 ===== -->
+  <div id="tutorialTip" class="tutorial-tip"></div>
+
+  <!-- ===== 横幅（关卡 / BOSS） ===== -->
+  <div id="banner" class="banner"></div>
+
+  <!-- ===== 暂停 ===== -->
+  <div id="pause" class="overlay">
+    <div class="panel panel-narrow">
+      <h2 class="panel-title" data-i18n="pause.title">PAUSED</h2>
+      <div class="btn-row-2">
+        <button id="btnResume" class="btn btn-primary" data-i18n="pause.resume">RESUME</button>
+        <button id="btnQuit" class="btn" data-i18n="pause.quit">QUIT</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 失败结算（偶数按钮：一排 2 个） ===== -->
+  <div id="gameover" class="overlay">
+    <div class="panel panel-narrow">
+      <h2 class="panel-title danger" data-i18n="over.title">EARTH FALLEN</h2>
+      <p class="panel-sub" data-i18n="over.subtitle">The last meteor broke through.</p>
+      <div class="stat-row"><span data-i18n="over.score">SCORE</span><b id="goScore">0</b></div>
+      <div class="stat-row"><span data-i18n="over.best">BEST</span><b id="goBest">0</b></div>
+      <div class="stat-row"><span data-i18n="over.wave">WAVES SURVIVED</span><b id="goWave">0</b></div>
+      <div class="btn-row-2">
+        <button id="btnRetry" class="btn btn-primary" data-i18n="over.retry">RETRY</button>
+        <button id="btnShareGo" class="btn" data-i18n="over.share">SHARE</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 胜利结算（偶数按钮：一排 2 个） ===== -->
+  <div id="win" class="overlay">
+    <div class="panel panel-narrow">
+      <h2 class="panel-title gold" data-i18n="win.title">EARTH SAVED</h2>
+      <p class="panel-sub" data-i18n="win.subtitle">You repelled the apocalypse!</p>
+      <div class="stat-row"><span data-i18n="over.score">SCORE</span><b id="winScore">0</b></div>
+      <div class="stat-row"><span data-i18n="over.best">BEST</span><b id="winBest">0</b></div>
+      <div class="stat-row"><span data-i18n="over.wave">WAVES SURVIVED</span><b id="winWave">0</b></div>
+      <div class="btn-row-2">
+        <button id="btnRetryWin" class="btn btn-primary" data-i18n="over.retry">RETRY</button>
+        <button id="btnShareWin" class="btn" data-i18n="over.share">SHARE</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 分享面板 ===== -->
+  <div id="sharePanel" class="overlay">
+    <div class="panel panel-narrow">
+      <h2 class="panel-title" data-i18n="share.title">SHARE YOUR DEFENSE</h2>
+      <p class="panel-sub" data-i18n="share.desc">Challenge your friends to protect Earth!</p>
+      <div id="shareGrid" class="share-grid"></div>
+      <div class="share-card-box"><img id="shareCardImg" alt=""></div>
+      <div class="btn-row-2">
+        <button id="btnCopyLink" class="btn btn-primary" data-i18n="share.copy">COPY LINK</button>
+        <button id="btnCloseShare" class="btn" data-i18n="share.close">CLOSE</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 广告覆盖层（ads.enabled=false 时自动降级，不会出现） ===== -->
+  <div id="adOverlay" class="ad-overlay"><div class="ad-text"></div></div>
+
+  <!-- ===== 轻提示 ===== -->
+  <div id="muteToast" class="toast"></div>
+</div>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

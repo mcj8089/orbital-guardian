@@ -1,0 +1,25 @@
+Orbital Guardian — Game Info (English)
+=====================================
+
+Title:
+Orbital Guardian — Defend Earth from the Meteor Apocalypse
+
+Category:
+Arcade (Action Shooter · Space Defense · Wave Survival · 2D · Single-player · Browser · Free)
+
+TAGS:
+Arcade, Action Shooter, Space Shooter, Earth Defense, Wave Survival, 2D, Single-player, Auto-Fire Aiming, Boss Battles, Power-Ups, Combo Multiplier, Browser Game, HTML5, Free-to-Play, No Download, Desktop and Mobile, Mouse Controls, Touch Controls, Sci-Fi
+
+Short Description:
+A meteor apocalypse is falling on Earth. Take command of the orbital defense turret, track targets with your mouse or finger, and blast falling meteors into dust before they strike the planet. Chain kills for huge combo multipliers, smash glowing power-up capsules for five game-changing boosts, and survive three Doomsday Comet boss duels across 15 waves. Free to play in your browser, no download.
+
+How to Play:
+The sky is falling, and you're the last line of defense above Earth. Click PLAY and the interactive tutorial walks you through the first steps. Aim the turret by moving your mouse (or dragging on the touch screen) — the turret fires automatically, so you're never managing a trigger, just choosing which meteor to take next. Shoot down every meteor before it reaches the glowing defense line above Earth's surface. Every meteor that slips through drains Earth's integrity; when it hits zero, humanity falls.
+
+Three meteor types fall across the 15 waves. Molten lava rocks are the basic fodder, fast and brittle. Icy comets drift in on wider curves, requiring lead on your aim. Energy-veined iron asteroids are heavier, tougher targets that soak more shots. Mixing their spawn patterns is what makes the late waves read like a puzzle rather than a shooting gallery.
+
+Scoring rewards tight shooting. Chain kills without missing to build the combo multiplier — every consecutive hit pushes the score higher, and a miss drops it back down. Glowing power-up capsules fall alongside the meteors, and smashing one breaks it open into one of five boosts: a Shield that absorbs impacts, Rapid Fire that melts large targets, Triple Multishot that covers three lanes at once, Emergency Repairs that restores Earth's integrity, and the Orbital Bomb that clears the entire screen. The right capsule at the right moment turns a lost wave around.
+
+Every fifth wave, a colossal Doomsday Comet descends with its own escort of debris chunks. It's a bullet-hell style duel: track the comet, pick off its escort, and chew through its HP bar before it breaks through the line. Waves 5, 10 and 15 are the boss fights, and wave 15 is the grand finale. Survive all 15 and Earth holds — that's the victory ending.
+
+The art is fully original sci-fi — Earth glowing below, space debris, neon defense line, turret tracking — with a synthesized original soundtrack and sound effects. Score progress saves locally, no personal data collected, and the whole thing runs from a single file offline. Aim, fire, and hold the sky.
